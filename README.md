@@ -1,73 +1,87 @@
-# React + TypeScript + Vite
+# SyncSpace
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern SaaS landing page for **SyncSpace** — a team collaboration platform that brings docs, tasks, and conversations into one seamless workspace. Currently in public beta.
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+SyncSpace is a fully responsive, dark-themed landing page showcasing a team productivity tool. It features animated sections built with Framer Motion and styled with Tailwind CSS v4.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19** — UI library
+- **TypeScript** — Type safety
+- **Vite** — Build tool & dev server
+- **Tailwind CSS v4** — Utility-first styling
+- **Framer Motion** — Animations and transitions
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── App.tsx
+├── components/
+│   ├── Navbar.tsx          # Top navigation bar
+│   ├── Hero.tsx            # Hero section with CTA
+│   ├── Features.tsx        # Product features grid
+│   ├── Pricing.tsx         # Pricing plans (Starter / Pro / Enterprise)
+│   ├── Testimonials.tsx    # Customer testimonials
+│   ├── Footer.tsx          # Site footer
+│   └── BackgroundBlobs.tsx # Decorative background gradients
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Prerequisites
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js 18+
+- npm / yarn / pnpm
+
+### Installation
+
+```bash
+npm install
 ```
+
+### Development
+
+```bash
+npm run dev
+```
+
+Starts the dev server at `http://localhost:5173` with Hot Module Replacement.
+
+### Build
+
+```bash
+npm run build
+```
+
+Compiles TypeScript and bundles the app for production into the `dist/` folder.
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+### Lint
+
+```bash
+npm run lint
+```
+
+## Pricing Plans
+
+| Plan       | Price           | Highlights                                      |
+| ---------- | --------------- | ----------------------------------------------- |
+| Starter    | Free            | Up to 5 members, 5 GB storage, 7-day history    |
+| Pro        | $18/mo per seat | Unlimited members, 100 GB, advanced permissions |
+| Enterprise | $48/mo per seat | SSO/SAML, SOC 2 Type II, SLA, on-prem option    |
+
+## Key Features
+
+- **Real-time Sync** — Live workspace updates across the whole team
+- **Enterprise Security** — End-to-end encryption, SOC 2 Type II compliance
+- **Modular Workspace** — Mix docs, boards, spreadsheets, and chat freely
+- Smooth scroll animations powered by Framer Motion
+- Fully responsive layout for all screen sizes
